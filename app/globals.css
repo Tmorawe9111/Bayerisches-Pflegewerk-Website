@@ -1,26 +1,62 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Flyer-Blau als Basis – Header und gesamter Auftritt */
+  --flyer-blue: #004d7a;
+  --blue-dark: #004d7a;
+  --brand-primary: #0d4f7c;
+  --brand-secondary: #c9952e;
+
+  /* Harmonischer Hintergrund – ein Fluss, ein Ton */
+  --bg: #ffffff;
+  --blue-section: #ffffff;
+  --surface: #ffffff;
+  --surface-subtle: #ffffff;
+  --text: #1c1917;
+  --muted: #4a5568;
+  --border: #e5e7eb;
+
+  /* Layout */
+  --radius: 20px;
+  --radius-lg: 28px;
+  --shadow: 0 12px 40px rgba(0, 77, 122, 0.08);
+  --shadow-soft: 0 4px 20px rgba(0, 77, 122, 0.05);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-blue-section: var(--blue-section);
+  --color-blue-dark: var(--blue-dark);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-secondary: var(--brand-secondary);
+
+  --radius-card: var(--radius);
+  --shadow-soft: var(--shadow);
+
+  --font-sans: var(--font-inter);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  font-size: 18px;
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  background: #ffffff;
+  color: var(--text);
+  line-height: 1.7;
+}
+
+a {
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: none;
 }

@@ -1,0 +1,19 @@
+WEBSITE PER E-MAIL TEILEN – SO GEHT'S
+=====================================
+
+1. Doppelklick auf:  Per-E-Mail-teilen.command
+
+2. Im Terminal erscheinen ein paar Zeilen (Build läuft).
+   Am Ende steht: "Fertig!" und der Name der Datei.
+
+3. Im gleichen Ordner wie dieses Projekt liegt dann eine ZIP-Datei:
+   Bayerisches-Pflegewerk-Website.zip
+
+4. Diese ZIP-Datei per E-Mail an Ihre IT senden.
+
+5. Die IT entpackt die ZIP und legt den Inhalt des Ordners "out"
+   auf ihren Webserver – fertig. Kein Anbieter nötig, kein Node auf dem Server.
+
+
+Hinweis: Beim ersten Klick auf Per-E-Mail-teilen.command fragt macOS
+ggf., ob die Anwendung ausgeführt werden darf – mit "Öffnen" bestätigen.

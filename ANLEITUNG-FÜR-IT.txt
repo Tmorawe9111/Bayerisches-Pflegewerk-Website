@@ -1,0 +1,10 @@
+BAYERISCHES PFLEGEWERK – WEBSITE ZUM DEPLOYMENT
+==============================================
+
+1. ZIP-Datei entpacken.
+
+2. Den Ordner "out" (mit allen darin enthaltenen Dateien und Unterordnern)
+   auf Ihren Webserver kopieren bzw. als Document Root einrichten.
+
+3. Fertig – keine Software-Installation auf dem Server nötig.
+   Ausführliche Details und alternative Schritte: DEPLOY.md
