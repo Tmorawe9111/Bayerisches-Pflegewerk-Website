@@ -1,10 +1,27 @@
+import type { Metadata } from "next";
 import { Section } from "@/components/Section";
 import { Container } from "@/components/Container";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://baypw.de";
+
+export const metadata: Metadata = {
+  title: "Haftungsausschluss",
+  description: "Haftungsausschluss und rechtliche Hinweise zum Onlineangebot der Bayerisches Pflegewerk GmbH.",
+  robots: { index: false, follow: true },
+  alternates: { canonical: `${siteUrl}/haftungsausschluss` },
+};
 
 export default function HaftungsausschlussPage() {
   return (
     <Section>
       <Container className="prose prose-neutral max-w-none prose-headings:font-semibold prose-p:text-sm sm:prose-p:text-base">
+        <Breadcrumbs
+          items={[
+            { label: "Startseite", href: "/" },
+            { label: "Haftungsausschluss", href: "/haftungsausschluss" },
+          ]}
+        />
         <h1>Haftungsausschluss (Platzhalter)</h1>
         <p>
           Die nachstehenden Hinweise stellen einen Platzhalter dar und werden später

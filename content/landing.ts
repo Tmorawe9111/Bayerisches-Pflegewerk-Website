@@ -1,8 +1,10 @@
 export const hero = {
-  title: "Ihre ambulante Pflege und Betreuung – zuhause.",
+  title: "Bayerisches Pflegewerk – Ambulante Pflege und Betreuung zuhause",
   subtitle:
-    "Am Tegernsee und in der Region: verlässliche Pflege und Geborgenheit. Ein Ort, an dem Sie sich sicher, wertgeschätzt und zuhause fühlen.",
+    "Pflege und Betreuung zuhause finden: Am Tegernsee und in der Region – verlässliche Pflege, Pflegedienst Tegernsee. Ein Ort, an dem Sie sich sicher, wertgeschätzt und zuhause fühlen.",
+  tagline: "Ihr ambulanter Pflegedienst in Bad Wiessee und am Tegernsee – Bayerisches Pflegewerk.",
   primaryCta: "Kostenlos beraten lassen",
+  primaryCtaSubline: "Kostenlos und unverbindlich",
   secondaryCta: "Leistungen ansehen",
 };
 
@@ -11,7 +13,7 @@ export const benefits = [
     title: "Verlässliche Bezugspflege",
     body: "Ein kleines, vertrautes Team, das Sie kennt – nicht jeden Tag neue Gesichter.",
     image: "/images/ambulante-verlaessliche-bezugspflege.png",
-    imageAlt: "Pflegekraft im vertrauten Gespräch mit einer Seniorin",
+    imageAlt: "Bezugspflege – Pflegekraft im vertrauten Gespräch mit Seniorin",
   },
   {
     title: "Entlastung im Alltag",
@@ -32,19 +34,19 @@ export const ambulantePflegeBeiUns = [
     title: "Verlässliche Bezugspflege",
     body: "Ein vertrautes Team, das Sie kennt – keine wechselnden Gesichter, sondern feste Ansprechpartner, die zu Ihnen nach Hause kommen.",
     image: "/images/ambulante-verlaessliche-bezugspflege.png",
-    imageAlt: "Vertrautes Gespräch zwischen Pflegekraft und Seniorin",
+    imageAlt: "Ambulante Pflege – vertrautes Gespräch zwischen Pflegekraft und Seniorin",
   },
   {
     title: "Entlastung, die ankommt",
     body: "Pflege, Betreuung und Hilfe im Haushalt – so abgestimmt, dass wieder Luft zum Durchatmen bleibt und Zuhause der beste Ort bleibt.",
     image: "/images/ambulante-entlastung.png",
-    imageAlt: "Unterstützung im vertrauten Zuhause",
+    imageAlt: "Ambulante Pflege – Unterstützung im vertrauten Zuhause",
   },
   {
     title: "Persönliche Beratung",
     body: "Wir nehmen uns Zeit für Ihre Fragen, erklären verständlich und finden gemeinsam den passenden Weg – von der ersten Kontaktaufnahme an.",
     image: "/images/ambulante-beratung.png",
-    imageAlt: "Persönliches Beratungsgespräch",
+    imageAlt: "Beratung zu Pflege und Pflegegrad – Bayerisches Pflegewerk",
   },
 ];
 
@@ -55,7 +57,7 @@ export const services = [
     description:
       "Wir unterstützen Sie bei Körperpflege, An- und Auskleiden, Mobilität und Ernährung – behutsam und an Ihrem Tagesrhythmus orientiert.",
     image: "/images/grundpflege.png",
-    imageAlt: "Behutsame Grundpflege zuhause",
+    imageAlt: "Grundpflege zuhause – Bayerisches Pflegewerk",
   },
   {
     id: "aerztliche-pflege",
@@ -63,7 +65,7 @@ export const services = [
     description:
       "Medizinische Maßnahmen führen wir nach ärztlicher Verordnung sicher und sorgfältig durch. Wir erklären Ihnen, was wir tun, und nehmen uns Zeit dafür.",
     image: "/images/aerztliche-pflege.png",
-    imageAlt: "Ärztliche Pflege und Versorgung",
+    imageAlt: "Ärztliche Pflege und Versorgung – Pflegedienst Tegernsee",
   },
   {
     id: "beratung",
@@ -71,7 +73,7 @@ export const services = [
     description:
       "Wir erklären, welche Möglichkeiten es gibt, und begleiten Sie bei Anträgen und Formularen. Transparent und Schritt für Schritt.",
     image: "/images/leistung-beratung.png",
-    imageAlt: "Persönliche Beratung",
+    imageAlt: "Beratung zu Pflegegrad und Pflege – Bayerisches Pflegewerk",
   },
   {
     id: "hauswirtschaft",
@@ -79,7 +81,7 @@ export const services = [
     description:
       "Damit es zuhause angenehm bleibt: Wir unterstützen beim Reinigen, bei der Wäsche und bei kleinen Besorgungen.",
     image: "/images/leistung-hauswirtschaft.png",
-    imageAlt: "Unterstützung im Haushalt",
+    imageAlt: "Unterstützung im Haushalt – ambulante Pflege",
   },
 ];
 

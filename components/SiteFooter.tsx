@@ -27,10 +27,10 @@ export function SiteFooter() {
               Leistungen
             </h3>
             <div className="mt-3 flex flex-col gap-1.5">
-              <a href="#leistungen">Leistungen</a>
-              <a href="#ablauf">Ablauf</a>
-              <a href="#pflegegrad">Pflegegrad & Kosten</a>
-              <a href="#faq">FAQ</a>
+              <Link href="/#leistungen">Leistungen</Link>
+              <Link href="/#ablauf">Ablauf</Link>
+              <Link href="/#pflegegrad">Pflegegrad & Kosten</Link>
+              <Link href="/#faq">FAQ</Link>
             </div>
           </div>
           <div>

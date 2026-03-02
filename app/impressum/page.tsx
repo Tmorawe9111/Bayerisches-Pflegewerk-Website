@@ -1,10 +1,27 @@
+import type { Metadata } from "next";
 import { Section } from "@/components/Section";
 import { Container } from "@/components/Container";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://baypw.de";
+
+export const metadata: Metadata = {
+  title: "Impressum",
+  description: "Impressum der Bayerisches Pflegewerk GmbH – Angaben gemäß § 5 TMG.",
+  robots: { index: false, follow: true },
+  alternates: { canonical: `${siteUrl}/impressum` },
+};
 
 export default function ImpressumPage() {
   return (
     <Section>
       <Container className="max-w-3xl">
+        <Breadcrumbs
+          items={[
+            { label: "Startseite", href: "/" },
+            { label: "Impressum", href: "/impressum" },
+          ]}
+        />
         <h1 className="mb-10 font-serif text-3xl font-bold tracking-tight text-text sm:text-4xl">
           Impressum
         </h1>

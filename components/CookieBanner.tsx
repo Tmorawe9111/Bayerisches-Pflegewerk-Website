@@ -17,14 +17,18 @@ export function CookieBanner() {
   useEffect(() => {
     if (!mounted || typeof window === "undefined") return;
 
+    let timer: ReturnType<typeof setTimeout> | undefined;
     const stored = window.localStorage.getItem(COOKIE_CONSENT_STORAGE_KEY);
     if (!stored) {
-      setVisible(true);
+      timer = setTimeout(() => setVisible(true), 2000);
     }
 
     const handleOpenSettings = () => setVisible(true);
     window.addEventListener(COOKIE_SETTINGS_EVENT, handleOpenSettings);
-    return () => window.removeEventListener(COOKIE_SETTINGS_EVENT, handleOpenSettings);
+    return () => {
+      if (timer) clearTimeout(timer);
+      window.removeEventListener(COOKIE_SETTINGS_EVENT, handleOpenSettings);
+    };
   }, [mounted]);
 
   function accept() {

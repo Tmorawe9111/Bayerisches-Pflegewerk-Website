@@ -7,16 +7,17 @@ import { Container } from "./Container";
 import { contact } from "@/content/landing";
 
 const links = [
-  { href: "#leistungen", label: "Leistungen" },
-  { href: "#ablauf", label: "Ablauf" },
-  { href: "#pflegegrad", label: "Pflegegrad" },
-  { href: "#faq", label: "FAQ" },
-  { href: "#kontakt", label: "Kontakt" },
+  { href: "/#leistungen", label: "Leistungen" },
+  { href: "/#ablauf", label: "Ablauf" },
+  { href: "/#pflegegrad", label: "Pflegegrad" },
+  { href: "/#faq", label: "FAQ" },
+  { href: "/#kontakt", label: "Kontakt" },
 ];
 
 export function SiteHeader() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [spacerHeight, setSpacerHeight] = useState(280);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const headerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -61,7 +62,7 @@ export function SiteHeader() {
             }
           >
             <Link
-              href="#top"
+              href="/"
               className={
                 isScrolled
                   ? "flex items-center gap-2 text-sm font-semibold order-1 transition-[font-size,gap] duration-500 ease-[cubic-bezier(0.4,0,0.2,1)]"
@@ -128,34 +129,83 @@ export function SiteHeader() {
         {/* Menüzeile – immer darunter, fix */}
         <div className="border-b border-white/10 bg-[#004D7A] backdrop-blur">
           <Container className="flex h-14 items-center justify-between gap-4">
+            {/* Hamburger – nur mobil */}
+            <button
+              type="button"
+              className="sm:hidden flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-white hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#004D7A]"
+              aria-expanded={mobileMenuOpen}
+              aria-label={mobileMenuOpen ? "Menü schließen" : "Menü öffnen"}
+              onClick={() => setMobileMenuOpen((open) => !open)}
+            >
+              {mobileMenuOpen ? (
+                <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden>
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              ) : (
+                <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden>
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+              )}
+            </button>
             <nav className="hidden items-center gap-6 text-xs sm:text-sm text-white/80 sm:flex">
               {links.map((link) => (
-                <a
+                <Link
                   key={link.href}
                   href={link.href}
                   className="hover:text-white focus-visible:outline-none focus-visible:underline"
                 >
                   {link.label}
-                </a>
+                </Link>
               ))}
             </nav>
             <div className="flex items-center gap-3">
-              <a
-                href="#kontakt"
+              <Link
+                href="/#kontakt"
                 className="hidden sm:inline-flex items-center rounded-full bg-white px-4 py-2 text-xs font-semibold text-[#004D7A] hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#004D7A]"
               >
                 Beratung anfragen
-              </a>
-              <a
-                href="#kontakt"
+              </Link>
+              <Link
+                href="/#kontakt"
                 className="inline-flex items-center rounded-full bg-white/10 px-3 py-1.5 text-[11px] font-semibold text-white sm:hidden"
               >
                 Kontakt
-              </a>
+              </Link>
             </div>
           </Container>
         </div>
       </div>
+
+      {/* Mobile Menü Overlay */}
+      {mobileMenuOpen && (
+        <>
+          <button
+            type="button"
+            className="fixed inset-0 z-40 bg-black/40 sm:hidden"
+            aria-label="Menü schließen"
+            onClick={() => setMobileMenuOpen(false)}
+          />
+          <div
+            className="fixed left-0 right-0 z-50 overflow-y-auto border-t border-white/10 bg-[#004D7A] shadow-lg sm:hidden"
+            style={{ top: spacerHeight, maxHeight: `calc(100vh - ${spacerHeight}px)` }}
+            role="dialog"
+            aria-label="Navigation"
+          >
+            <nav className="flex flex-col py-4">
+              {links.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="min-h-[48px] flex items-center px-6 text-base font-medium text-white hover:bg-white/10 focus-visible:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
+          </div>
+        </>
+      )}
       {/* Spacer damit Inhalt nicht unter fixem Header verschwindet */}
       <div
         style={{

@@ -1,10 +1,27 @@
+import type { Metadata } from "next";
 import { Section } from "@/components/Section";
 import { Container } from "@/components/Container";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://baypw.de";
+
+export const metadata: Metadata = {
+  title: "Datenschutz",
+  description: "Datenschutzerklärung der Bayerisches Pflegewerk GmbH.",
+  robots: { index: false, follow: true },
+  alternates: { canonical: `${siteUrl}/datenschutz` },
+};
 
 export default function DatenschutzPage() {
   return (
     <Section>
       <Container className="prose prose-neutral max-w-none prose-headings:font-semibold prose-h1:text-3xl sm:prose-h1:text-4xl prose-h1:mb-4 prose-h2:mt-8 prose-h2:text-2xl prose-h3:mt-6 prose-h3:text-xl prose-p:text-sm sm:prose-p:text-base prose-a:text-brand-primary prose-a:no-underline hover:prose-a:underline">
+        <Breadcrumbs
+          items={[
+            { label: "Startseite", href: "/" },
+            { label: "Datenschutz", href: "/datenschutz" },
+          ]}
+        />
         <h1>Datenschutzerklärung</h1>
 
         <h2>I. Name und Anschrift des Verantwortlichen</h2>

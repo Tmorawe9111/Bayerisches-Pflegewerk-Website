@@ -1,9 +1,11 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import { Section } from "@/components/Section";
 import { Container } from "@/components/Container";
 import { ServiceGrid } from "@/components/ServiceGrid";
 import { FAQSection } from "@/components/FAQ";
 import { ContactForm } from "@/components/ContactForm";
+import { StructuredData } from "@/components/StructuredData";
 import {
   hero,
   trustBadges,
@@ -11,6 +13,17 @@ import {
   ambulantePflegeBeiUns,
   contact,
 } from "@/content/landing";
+
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://baypw.de";
+
+export const metadata: Metadata = {
+  title: "Bayerisches Pflegewerk – Ambulante Pflege in Tegernsee & Bad Wiessee",
+  description:
+    "Pflege finden: Ambulante Pflege und Betreuung zuhause am Tegernsee. Pflegedienst für Sie und Angehörige – Bezugspflege, Grundpflege, Beratung. Bayerisches Pflegewerk.",
+  alternates: {
+    canonical: siteUrl,
+  },
+};
 
 function TrustBadgeCard({
   badge,
@@ -42,11 +55,12 @@ function TrustBadgeCard({
 export default function Home() {
   return (
     <>
+      <StructuredData />
       {/* Hero – großes Bild, weicher Übergang nach unten ins Hellblau */}
       <section id="top" className="relative w-full min-h-[75vh] flex flex-col items-center justify-center overflow-hidden">
           <Image
             src="/hero.png"
-            alt="Begleitung und Pflege am Tegernsee – vertrautes Miteinander in der Natur"
+            alt="Bayerisches Pflegewerk – ambulante Pflege am Tegernsee"
             fill
             priority
             className="object-cover"
@@ -65,19 +79,27 @@ export default function Home() {
             <p className="mt-4 sm:mt-6 text-base sm:text-lg md:text-xl text-white/90 max-w-2xl leading-relaxed">
               {hero.subtitle}
             </p>
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-              <a
-                href="#kontakt"
-                className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-brand-primary transition-colors hover:bg-white/95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
-              >
-                {hero.primaryCta}
-              </a>
-              <a
-                href="#leistungen"
-                className="inline-flex min-h-[44px] items-center justify-center rounded-full border-2 border-white bg-transparent px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
-              >
-                {hero.secondaryCta}
-              </a>
+            <p className="mt-3 text-sm sm:text-base text-white/85 max-w-2xl">
+              {hero.tagline}
+            </p>
+            <div className="mt-8 flex flex-col items-center gap-3">
+              <div className="flex flex-wrap items-center justify-center gap-3">
+                <a
+                  href="#kontakt"
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-brand-primary transition-colors hover:bg-white/95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
+                >
+                  {hero.primaryCta}
+                </a>
+                <a
+                  href="#leistungen"
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-full border-2 border-white bg-transparent px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
+                >
+                  {hero.secondaryCta}
+                </a>
+              </div>
+              {hero.primaryCtaSubline && (
+                <span className="text-xs sm:text-sm text-white/80">{hero.primaryCtaSubline}</span>
+              )}
             </div>
           </div>
       </section>
@@ -117,7 +139,7 @@ export default function Home() {
       </Section>
 
       {/* Ambulante Pflege bei uns – Bild links, 4 Kacheln rechts (spiegelverkehrt zu Franz), kompakt */}
-      <Section className="bg-blue-section py-10 sm:py-14">
+      <Section id="ablauf" className="bg-blue-section py-10 sm:py-14">
         <Container>
           <div className="mb-6 sm:mb-8 max-w-2xl">
             <h2 className="text-2xl sm:text-3xl font-bold text-text tracking-tight">
@@ -135,7 +157,7 @@ export default function Home() {
             <div className="relative aspect-[4/3] lg:aspect-auto lg:min-h-0 lg:h-full overflow-hidden rounded-xl shadow-md order-2 sm:order-1">
               <Image
                 src="/images/ambulante-bereich-side.png"
-                alt="Pflege und Betreuung zuhause"
+                alt="Ambulante Pflege und Betreuung zuhause – Bayerisches Pflegewerk Tegernsee"
                 fill
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 50vw"
@@ -207,7 +229,7 @@ export default function Home() {
             <div className="relative h-40 sm:h-56 w-full">
               <Image
                 src="/images/leistung-beratung.png"
-                alt="Beratung zu Pflegegrad und Leistungen"
+                alt="Beratung zu Pflegegrad und Leistungen – Bayerisches Pflegewerk Tegernsee"
                 fill
                 className="object-cover"
                 sizes="(max-width: 768px) 100vw, 768px"
@@ -292,7 +314,15 @@ export default function Home() {
               <p className="mt-4 text-xs text-muted">{contact.notice}</p>
             </div>
           </div>
-          <ContactForm />
+          <div className="space-y-3">
+            <p className="text-sm text-muted">
+              Sie können uns auch direkt anrufen:{" "}
+              <a href={`tel:${contact.phone}`} className="font-semibold text-brand-primary hover:underline">
+                {contact.phone}
+              </a>
+            </p>
+            <ContactForm />
+          </div>
         </Container>
       </Section>
     </>
