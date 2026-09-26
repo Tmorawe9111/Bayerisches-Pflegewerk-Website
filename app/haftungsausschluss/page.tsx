@@ -3,7 +3,7 @@ import { Section } from "@/components/Section";
 import { Container } from "@/components/Container";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://baypw.de";
+import { siteUrl } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Haftungsausschluss",

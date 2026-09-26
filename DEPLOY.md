@@ -66,6 +66,37 @@ Die Anwendung läuft standardmäßig auf **Port 3000**. Port und Host können ü
 
 ---
 
+## X-Powered-By entfernen (Seobility / HTTP-Header)
+
+Die Live-Seite sendet `X-Powered-By: PleskLin`. Das setzt **Plesk über Nginx**, nicht die Website selbst. `poweredByHeader: false` in `next.config.ts` gilt nur, wenn die Seite mit `npm start` läuft. Die Dateien `public/.htaccess` und `public/web.config` entfernen den Header auf Apache bzw. IIS. Unter Plesk reicht das nicht, weil Nginx den Header danach wieder anfügt.
+
+Auf dem Plesk-Server (SSH oder Erweiterung „panel.ini Editor“):
+
+1. In `/usr/local/psa/admin/conf/panel.ini` ans Ende setzen:
+
+```ini
+[webserver]
+xPoweredByHeader = off
+```
+
+2. Webserver-Konfiguration neu schreiben:
+
+```bash
+plesk repair web -domains-only
+```
+
+3. Prüfen, dass der Header fehlt:
+
+```bash
+curl -sI https://baypw.de | grep -i x-powered-by
+```
+
+Der Befehl darf nichts ausgeben. Quelle: [Plesk-Artikel zum Entfernen von X-Powered-By](https://support.plesk.com/hc/en-us/articles/12377509506583-How-to-remove-the-header-X-Powered-By-for-all-websites-hosted-in-Plesk).
+
+## Verweise von anderen Websites
+
+Die Anzahl der Backlinks entsteht außerhalb dieser Website. Im Projekt liegen dafür die zitierfähigen Angaben (Adresse, Leistungen, `llms.txt`, strukturierte Daten). Neue Verweise kommen zustande, wenn der Pflegedienst an echten Stellen eingetragen wird, zum Beispiel Google-Unternehmensprofil, Bing Places, pflege.de, das örtliche Branchenbuch und die Gemeinde- oder Landkreisverzeichnisse. Gekaufte oder getauschte Links nicht einsetzen.
+
 ## Technische Hinweise
 
 - **Framework:** Next.js (App Router), React, TypeScript, Tailwind CSS
