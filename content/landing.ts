@@ -191,6 +191,16 @@ export const faqItems = [
     answer:
       "Ja. Unser Team ist im Umgang mit Menschen mit Demenz geschult. Wir achten auf eine ruhige, wertschätzende Atmosphäre und viel Klarheit im Alltag.",
   },
+  {
+    question: "Wo sitzt das Bayerische Pflegewerk?",
+    answer:
+      "Das Büro liegt am Lindenplatz 10, 83707 Bad Wiessee. Von dort versorgen wir Menschen in Bad Wiessee, Tegernsee, im Tegernseer Tal und im Landkreis Miesbach. Telefon 08022-915982-0, E-Mail info@baypw.de, erreichbar Montag bis Freitag von 8:00 bis 17:00 Uhr.",
+  },
+  {
+    question: "Welche Orte gehören zum Einsatzgebiet?",
+    answer:
+      "Wir kommen zu Ihnen nach Hause in Bad Wiessee, Tegernsee, im Tegernseer Tal und im Landkreis Miesbach. Ob Ihre Adresse dabei ist, klären wir im ersten Gespräch.",
+  },
 ];
 
 export const contact = {

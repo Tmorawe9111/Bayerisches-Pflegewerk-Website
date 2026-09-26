@@ -13,15 +13,22 @@ import {
   ambulantePflegeBeiUns,
   contact,
 } from "@/content/landing";
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://baypw.de";
+import { mapsUrl, office, siteDescription, siteTitle, siteUrl } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "Bayerisches Pflegewerk – Ambulante Pflege in Tegernsee & Bad Wiessee",
-  description:
-    "Pflege finden: Ambulante Pflege und Betreuung zuhause am Tegernsee. Pflegedienst für Sie und Angehörige – Bezugspflege, Grundpflege, Beratung. Bayerisches Pflegewerk.",
+  title: { absolute: siteTitle },
+  description: siteDescription,
   alternates: {
     canonical: siteUrl,
+  },
+  openGraph: {
+    title: siteTitle,
+    description: siteDescription,
+    url: siteUrl,
+  },
+  twitter: {
+    title: siteTitle,
+    description: siteDescription,
   },
 };
 
@@ -128,7 +135,7 @@ export default function Home() {
                 Nach meinem BWL-Studium war für mich klar: Das Gesundheitswesen braucht neue Strukturen, unternehmerisches Denken und vor allem den Mut, Pflege neu zu gestalten.
               </p>
               <p className="text-base text-muted leading-relaxed">
-                Am 01.02 haben wir mit dem Bayerischen Pflegewerk Tegernsee unseren ersten Standort eröffnet und sind in unser Büro am Lindenplatz 10 in Bad Wiessee eingezogen. Ein besonderer Moment – und gleichzeitig erst der Anfang.
+                Am 1. Februar 2025 haben wir mit dem Bayerischen Pflegewerk Tegernsee unseren ersten Standort eröffnet und sind in unser Büro am Lindenplatz 10 in Bad Wiessee eingezogen. Ein besonderer Moment – und gleichzeitig erst der Anfang.
               </p>
               <p className="text-base text-muted leading-relaxed">
                 Mein Ziel ist es, Pflegekräfte sichtbar zu machen und eine Versorgung aufzubauen, die Menschlichkeit und Professionalität verbindet.
@@ -250,6 +257,40 @@ export default function Home() {
             <p><span className="font-semibold text-text">Was bedeutet der Pflegegrad für die Kosten?</span> Je höher der Pflegegrad, desto mehr Unterstützung steht zur Verfügung – etwa für ambulante Pflege, Entlastungsleistungen oder Kurzzeitpflege. Wir rechnen mit Ihnen durch, was die Kasse übernimmt und was ggf. privat bleibt.*</p>
           </div>
           <p className="mt-3 text-[11px] text-muted/80">*Angaben nach aktuellem Pflegerecht; individuelle Ansprüche können abweichen. Wir beraten Sie persönlich zu Ihrer Situation.</p>
+          <p className="mt-4 text-sm text-muted leading-relaxed">
+            Die gesetzliche Grundlage ist das{" "}
+            <a
+              href="https://www.gesetze-im-internet.de/sgb_11/"
+              className="font-semibold text-brand-primary hover:underline"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Elfte Buch Sozialgesetzbuch
+            </a>
+            . Einen verständlichen Überblick gibt der{" "}
+            <a
+              href="https://www.bundesgesundheitsministerium.de/themen/pflege/online-ratgeber-pflege"
+              className="font-semibold text-brand-primary hover:underline"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Online-Ratgeber Pflege des Bundesgesundheitsministeriums
+            </a>
+            . Allgemeine Fragen beantwortet auch das{" "}
+            <a
+              href="https://www.bundesgesundheitsministerium.de/service/buergertelefon"
+              className="font-semibold text-brand-primary hover:underline"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Bürgertelefon des Bundesgesundheitsministeriums
+            </a>
+            . Wenn Sie den Antrag nicht allein stellen möchten, können wir{" "}
+            <a href="#kontakt" className="font-semibold text-brand-primary hover:underline">
+              den Antrag gemeinsam vorbereiten
+            </a>
+            .
+          </p>
         </Container>
       </Section>
 
@@ -268,6 +309,72 @@ export default function Home() {
               <TrustBadgeCard key={badge.label} badge={badge} />
             ))}
           </div>
+        </Container>
+      </Section>
+
+      <Section id="auf-einen-blick" className="bg-blue-section">
+        <Container className="max-w-4xl">
+          <h2 className="text-2xl sm:text-3xl font-semibold text-text">
+            Auf einen Blick
+          </h2>
+          <p className="mt-3 text-base text-muted leading-relaxed">
+            Das Bayerische Pflegewerk ist ein ambulanter Pflegedienst. Das Büro liegt am Lindenplatz 10 in 83707 Bad Wiessee. Wir kommen zu Ihnen nach Hause: in Bad Wiessee, in Tegernsee, im Tegernseer Tal und im Landkreis Miesbach.
+          </p>
+          <dl className="mt-6 grid gap-4 sm:grid-cols-2">
+            <div>
+              <dt className="text-sm font-semibold text-text">Anbieter</dt>
+              <dd className="mt-1 text-sm text-muted">
+                Bayerisches Pflegewerk GmbH, gegründet am 1. Februar 2025 von Franz Kleber. Die{" "}
+                <a href="/impressum" className="font-semibold text-brand-primary hover:underline">
+                  Anbieterangaben im Impressum
+                </a>{" "}
+                nennen die weiteren Pflichtangaben.
+              </dd>
+            </div>
+            <div>
+              <dt className="text-sm font-semibold text-text">Leistungen zuhause</dt>
+              <dd className="mt-1 text-sm text-muted">
+                Grundpflege, ärztlich verordnete Pflege, Beratung und Hauswirtschaft.{" "}
+                <a href="#leistungen" className="font-semibold text-brand-primary hover:underline">
+                  Die vier Leistungen im Einzelnen
+                </a>
+                .
+              </dd>
+            </div>
+            <div>
+              <dt className="text-sm font-semibold text-text">Erreichbarkeit</dt>
+              <dd className="mt-1 text-sm text-muted">
+                {office.openingHours}. Sie können{" "}
+                <a href={`tel:${contact.phone}`} className="font-semibold text-brand-primary hover:underline">
+                  unter {contact.phone} anrufen
+                </a>{" "}
+                oder{" "}
+                <a href={`mailto:${contact.email}`} className="font-semibold text-brand-primary hover:underline">
+                  an {contact.email} schreiben
+                </a>
+                .
+              </dd>
+            </div>
+            <div>
+              <dt className="text-sm font-semibold text-text">Büro</dt>
+              <dd className="mt-1 text-sm text-muted">
+                {office.street}, {office.postalCode} {office.city}.{" "}
+                <a
+                  href={mapsUrl}
+                  className="font-semibold text-brand-primary hover:underline"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Büro am Lindenplatz in Google Maps öffnen
+                </a>
+                . Für ein Gespräch können Sie einen{" "}
+                <a href="#kontakt" className="font-semibold text-brand-primary hover:underline">
+                  Termin zur Beratung vereinbaren
+                </a>
+                .
+              </dd>
+            </div>
+          </dl>
         </Container>
       </Section>
 

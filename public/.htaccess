@@ -1,0 +1,9 @@
+# Entfernt X-Powered-By, wenn Apache die Antwort ausliefert.
+# Unter Plesk setzt Nginx den Header "X-Powered-By: PleskLin" danach oft wieder.
+# Dafür gilt die Anleitung in DEPLOY.md (panel.ini: xPoweredByHeader = off).
+<IfModule mod_headers.c>
+  Header always unset X-Powered-By
+  Header unset X-Powered-By
+</IfModule>
+
+ServerSignature Off

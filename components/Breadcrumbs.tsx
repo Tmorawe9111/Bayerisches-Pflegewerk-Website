@@ -1,6 +1,5 @@
 import Link from "next/link";
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://baypw.de";
+import { siteUrl } from "@/content/site";
 
 export type BreadcrumbItem = {
   label: string;

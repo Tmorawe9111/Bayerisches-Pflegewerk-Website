@@ -8,15 +8,8 @@ const COOKIE_SETTINGS_EVENT = "baypw-open-cookie-settings";
 
 export function CookieBanner() {
   const [visible, setVisible] = useState(false);
-  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  useEffect(() => {
-    if (!mounted || typeof window === "undefined") return;
-
     let timer: ReturnType<typeof setTimeout> | undefined;
     const stored = window.localStorage.getItem(COOKIE_CONSENT_STORAGE_KEY);
     if (!stored) {
@@ -29,7 +22,7 @@ export function CookieBanner() {
       if (timer) clearTimeout(timer);
       window.removeEventListener(COOKIE_SETTINGS_EVENT, handleOpenSettings);
     };
-  }, [mounted]);
+  }, []);
 
   function accept() {
     if (typeof window !== "undefined") {
@@ -38,7 +31,7 @@ export function CookieBanner() {
     setVisible(false);
   }
 
-  if (!mounted || !visible) return null;
+  if (!visible) return null;
 
   return (
     <div

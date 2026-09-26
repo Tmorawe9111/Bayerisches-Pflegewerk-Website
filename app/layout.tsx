@@ -4,6 +4,7 @@ import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { CookieBanner } from "@/components/CookieBanner";
+import { office, siteDescription, siteName, siteTitle, siteUrl } from "@/content/site";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -11,35 +12,20 @@ const inter = Inter({
   variable: "--font-inter",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://baypw.de";
-
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Bayerisches Pflegewerk – Ambulante Pflege in Tegernsee & Bad Wiessee",
+    default: siteTitle,
     template: "%s | Bayerisches Pflegewerk",
   },
-  description:
-    "Seniorenfreundliche, verständliche Informationen rund um ambulante Pflege, Betreuung und Entlastung im Alltag. Pflegedienst Tegernsee, Bad Wiessee.",
+  description: siteDescription,
   keywords: [
-    "ambulante Pflege",
-    "Pflege Tegernsee",
+    "ambulante Pflege Tegernsee",
+    "Pflegedienst Bad Wiessee",
     "Bayerisches Pflegewerk",
-    "Pflegedienst Tegernsee",
-    "ambulante Pflege Bad Wiessee",
-    "Betreuung Senioren",
-    "Grundpflege",
-    "ärztliche Pflege",
-    "Pflegegrad",
-    "ambulanter Pflegedienst",
-    "Pflege zuhause",
-    "Seniorenpflege",
-    "Pflegedienst finden",
-    "Betreuung zuhause",
-    "ambulante Pflege Kosten",
-    "Pflegegrad beantragen",
-    "Pflege Angehörige",
-    "Pflege Bad Wiessee",
+    "Grundpflege zuhause",
+    "Pflegegrad Beratung",
+    "Betreuung im Tegernseer Tal",
   ],
   icons: {
     icon: "/logo.png",
@@ -49,24 +35,37 @@ export const metadata: Metadata = {
     type: "website",
     locale: "de_DE",
     url: siteUrl,
-    siteName: "Bayerisches Pflegewerk",
-    title: "Bayerisches Pflegewerk – Ambulante Pflege in Tegernsee & Bad Wiessee",
-    description:
-      "Ambulante Pflege und Betreuung zuhause. Am Tegernsee und in der Region: verlässliche Pflege, Bezugspflege und Beratung.",
-    images: [{ url: "/hero.png", width: 1200, height: 630, alt: "Bayerisches Pflegewerk – Ambulante Pflege Tegernsee" }],
+    siteName,
+    title: siteTitle,
+    description: siteDescription,
+    images: [{ url: "/hero.png", width: 1200, height: 630, alt: "Bayerisches Pflegewerk – ambulante Pflege am Tegernsee" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Bayerisches Pflegewerk – Ambulante Pflege in Tegernsee & Bad Wiessee",
-    description:
-      "Ambulante Pflege und Betreuung zuhause. Am Tegernsee und in der Region: verlässliche Pflege und Beratung.",
+    title: siteTitle,
+    description: siteDescription,
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
   alternates: {
     canonical: siteUrl,
+    languages: {
+      "de-DE": siteUrl,
+    },
+  },
+  other: {
+    "geo.region": "DE-BY",
+    "geo.placename": office.city,
+    "geo.position": `${office.latitude};${office.longitude}`,
+    ICBM: `${office.latitude}, ${office.longitude}`,
   },
 };
 

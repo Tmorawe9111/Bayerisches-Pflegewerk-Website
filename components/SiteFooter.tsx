@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Container } from "./Container";
 import { CookieSettingsTrigger } from "./CookieSettingsTrigger";
+import { ShareBar } from "./ShareBar";
 import { contact } from "@/content/landing";
 
 export function SiteFooter() {
@@ -27,10 +28,18 @@ export function SiteFooter() {
               Leistungen
             </h3>
             <div className="mt-3 flex flex-col gap-1.5">
-              <Link href="/#leistungen">Leistungen</Link>
-              <Link href="/#ablauf">Ablauf</Link>
-              <Link href="/#pflegegrad">Pflegegrad & Kosten</Link>
-              <Link href="/#faq">FAQ</Link>
+              <Link href="/#leistungen" className="hover:underline">
+                Überblick unserer Pflegeleistungen
+              </Link>
+              <Link href="/#ablauf" className="hover:underline">
+                Ablauf der Versorgung zuhause
+              </Link>
+              <Link href="/#pflegegrad" className="hover:underline">
+                Pflegegrad und Kosten im Überblick
+              </Link>
+              <Link href="/#faq" className="hover:underline">
+                Häufige Fragen zur ambulanten Pflege
+              </Link>
             </div>
           </div>
           <div>
@@ -57,11 +66,19 @@ export function SiteFooter() {
               Rechtliches
             </h3>
             <div className="mt-3 flex flex-col gap-1.5">
-              <Link href="/impressum">Impressum</Link>
-              <Link href="/datenschutz">Datenschutz</Link>
+              <Link href="/impressum" className="hover:underline">
+                Impressum
+              </Link>
+              <Link href="/datenschutz" className="hover:underline">
+                Datenschutzerklärung
+              </Link>
+              <Link href="/haftungsausschluss" className="hover:underline">
+                Haftungsausschluss
+              </Link>
             </div>
           </div>
         </div>
+        <ShareBar />
         <div className="mt-8 border-t border-border/40 pt-4 text-xs  text-white/80 flex items-center justify-between gap-4 flex-wrap">
           <span>© {new Date().getFullYear()} Bayerisches Pflegewerk GmbH. Alle Rechte vorbehalten.</span>
           <CookieSettingsTrigger />

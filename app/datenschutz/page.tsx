@@ -3,7 +3,7 @@ import { Section } from "@/components/Section";
 import { Container } from "@/components/Container";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://baypw.de";
+import { siteUrl } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Datenschutz",
@@ -170,7 +170,7 @@ export default function DatenschutzPage() {
           Diese Seite nutzt aus Sicherheitsgründen und zum Schutz der Übertragung
           vertraulicher Inhalte (z.&nbsp;B. Anfragen über das Kontaktformular) eine
           SSL-/TLS-Verschlüsselung. Eine verschlüsselte Verbindung erkennen Sie an
-          "https://" in der Adresszeile sowie am Schloss-Symbol im Browser. Daten, die
+          „https://“ in der Adresszeile sowie am Schloss-Symbol im Browser. Daten, die
           Sie an uns übermitteln, können bei aktiver Verschlüsselung nicht von Dritten
           mitgelesen werden.
         </p>
@@ -183,7 +183,20 @@ export default function DatenschutzPage() {
           werden ausschließlich in anonymisierter oder pseudonymisierter Form genutzt.
         </p>
 
-        <h2>IX. Rechte der betroffenen Person</h2>
+        <h2>IX. Seite teilen</h2>
+        <p>
+          Am Ende der Seiten finden Sie Schaltflächen, mit denen Sie die Adresse
+          dieser Website per WhatsApp, Facebook, LinkedIn, Xing, X oder E-Mail
+          weiterleiten oder den Link kopieren können. Es sind keine
+          Social-Media-Plugins eingebunden und es werden keine Daten an diese
+          Dienste übertragen, solange Sie eine Schaltfläche nicht anklicken.
+          Erst der Klick öffnet die Seite des jeweiligen Anbieters. Dafür gelten
+          die Datenschutzhinweise dieses Anbieters. Der Link „Facebook-Seite des
+          Pflegewerks“ führt auf unser öffentliches Profil und setzt ebenfalls
+          erst nach dem Klick eine Verbindung zu Facebook.
+        </p>
+
+        <h2>X. Rechte der betroffenen Person</h2>
         <p>
           Als betroffene Person stehen Ihnen folgende Rechte zu:
         </p>

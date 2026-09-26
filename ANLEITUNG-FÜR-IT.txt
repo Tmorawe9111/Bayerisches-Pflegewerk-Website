@@ -6,5 +6,15 @@ BAYERISCHES PFLEGEWERK – WEBSITE ZUM DEPLOYMENT
 2. Den Ordner "out" (mit allen darin enthaltenen Dateien und Unterordnern)
    auf Ihren Webserver kopieren bzw. als Document Root einrichten.
 
-3. Fertig – keine Software-Installation auf dem Server nötig.
+3. Header X-Powered-By abschalten, falls der Server Plesk nutzt.
+   In /usr/local/psa/admin/conf/panel.ini ergänzen:
+
+   [webserver]
+   xPoweredByHeader = off
+
+   Danach: plesk repair web -domains-only
+   Kontrolle: curl -sI https://baypw.de | grep -i x-powered-by
+   (keine Ausgabe bedeutet, der Header ist weg).
+
+4. Fertig – keine Software-Installation auf dem Server nötig.
    Ausführliche Details und alternative Schritte: DEPLOY.md
